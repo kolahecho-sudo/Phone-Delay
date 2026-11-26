@@ -1,0 +1,23 @@
+name: Build VST3 (Windows)
+
+on:
+  push:
+  workflow_dispatch:   # РїРѕР·РІРѕР»СЏРµС‚ Р·Р°РїСѓСЃС‚РёС‚СЊ РІСЂСѓС‡РЅСѓСЋ РєРЅРѕРїРєРѕР№
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -DCOPY_AFTER_BUILD=OFF
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhoneDelay-VST3
+          path: build/PhoneDelay_artefacts/Release/VST3/
